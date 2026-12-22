@@ -55,7 +55,7 @@
         <a href="#ubicacion">Cómo llegar</a>
       </nav>
 
-      <a class="button button-small button-header magnetic" href="#reservar">
+      <a class="button button-small button-header magnetic" href="#experiencia">
         Reservar <span aria-hidden="true">↗</span>
       </a>
     </header>
@@ -79,16 +79,14 @@
             <span class="eyebrow-dot"></span>
             San José del Monte · Mala · Cañete
           </div>
-          <h1 id="hero-title">
-            Tu refugio entre
-            <em>campo y montaña.</em>
-          </h1>
+          <h1 id="hero-title">Fundo <em>El Cajacho</em></h1>
           <p class="hero-lead">
+            <strong>Tu refugio entre campo y montaña.</strong><br />
             Una casa de campo para descansar, celebrar y volver a conectar. Vení por unas
             horas, quedate todo el día o despertá rodeado de naturaleza.
           </p>
           <div class="hero-actions">
-            <a class="button button-primary magnetic" href="#reservar">
+            <a class="button button-primary magnetic" href="#experiencia">
               Consultar disponibilidad <span aria-hidden="true">↗</span>
             </a>
             <a class="button button-ghost magnetic" href="#recorrido">
@@ -228,7 +226,40 @@
                 <p class="visit-error" id="visit-stay-error" role="status"></p>
               </section>
 
-              <p class="visit-note" id="visit-preferences">Estas fechas y horarios son solo tus preferencias. No se envían y no confirman disponibilidad.</p>
+              <div class="visit-demo">
+                <p class="visit-note" id="visit-preferences"><strong>Demo de reservas.</strong> Los horarios son de ejemplo y no se realizan cobros ni reservas reales.</p>
+                <div class="visit-demo-actions">
+                  <button type="button" class="visit-demo-example" data-demo-example="busy" hidden></button>
+                  <button type="button" class="visit-demo-example" data-demo-example="free" hidden></button>
+                </div>
+                <p id="visit-availability" class="visit-demo-status" role="status">Elegí una fecha y completá el horario para consultar la disponibilidad de prueba.</p>
+                <button class="button button-primary button-small" type="button" id="visit-payment-start" disabled>Continuar al pago de prueba</button>
+              </div>
+
+              <section class="visit-demo" id="visit-payment" aria-labelledby="visit-payment-title" hidden>
+                <h3 id="visit-payment-title">Pago de prueba</h3>
+                <p class="visit-note">Elegí un medio de pago y el resultado a simular. No ingreses datos reales.</p>
+                <div class="visit-fields">
+                  <div class="visit-field">
+                    <label for="visit-payment-method">Medio de pago</label>
+                    <select id="visit-payment-method">
+                      <option value="">Elegí un medio de pago</option>
+                      <option value="pagoefectivo">PagoEfectivo</option>
+                      <option value="yape">Yape</option>
+                      <option value="plin">Plin</option>
+                    </select>
+                  </div>
+                  <div class="visit-field">
+                    <label for="visit-payment-scenario">Resultado a simular</label>
+                    <select id="visit-payment-scenario">
+                      <option value="paid">Pago recibido</option>
+                      <option value="missing">Pago no encontrado</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="button button-primary button-small" type="button" id="visit-payment-verify" disabled>Verificar pago simulado</button>
+                <p id="visit-payment-result" class="visit-demo-status" role="status"></p>
+              </section>
             </div>
           </fieldset>
         </div>
@@ -246,35 +277,37 @@
               del día.
             </p>
             <ul class="amenity-list" aria-label="Comodidades del fundo">
-              <li><span>01</span><strong>Gran área verde</strong><i>Para jugar y reunirse</i></li>
-              <li><span>02</span><strong>Cocina equipada</strong><i>Todo cerca y funcional</i></li>
-              <li><span>03</span><strong>Parrilla de campo</strong><i>El centro de cada encuentro</i></li>
-              <li><span>04</span><strong>Sala de juegos</strong><i>Billar, fulbito y más</i></li>
-              <li><span>05</span><strong>Estacionamiento</strong><i>Dentro del predio</i></li>
+              <li><a href="#amenity-garden"><span aria-hidden="true">01</span><strong>Gran área verde</strong><i>Para jugar y reunirse</i></a></li>
+              <li><a href="#amenity-kitchen"><span aria-hidden="true">02</span><strong>Cocina equipada</strong><i>Todo cerca y funcional</i></a></li>
+              <li><a href="#amenity-grill"><span aria-hidden="true">03</span><strong>Parrilla de campo</strong><i>El centro de cada encuentro</i></a></li>
+              <li><a href="#amenity-games"><span aria-hidden="true">04</span><strong>Sala de juegos</strong><i>Billar, fulbito y más</i></a></li>
+              <li><a href="#amenity-parking"><span aria-hidden="true">05</span><strong>Estacionamiento</strong><i>Dentro del predio</i></a></li>
             </ul>
           </div>
 
           <div class="amenities-visuals">
-            <figure class="amenity-image image-reveal">
-              <img
-                src="assets/images/cocina-parrilla.jpeg"
-                alt="Cocina de campo techada con barra y parrilla de ladrillo"
-                width="1456"
-                height="976"
-                loading="lazy"
-              />
-              <figcaption><span>Cocina &amp; parrilla</span><i>El sabor de reunirse</i></figcaption>
+            <figure class="amenity-image" id="amenity-garden">
+              <div class="amenity-photo"><img src="assets/images/area-verde.webp" alt="Jardín del fundo con arcos de fútbol y un área techada al fondo" loading="lazy" /></div>
+              <figcaption>Gran área verde</figcaption>
             </figure>
-            <figure class="amenity-image offset image-reveal">
-              <img
-                src="assets/images/sala-juegos.jpeg"
-                alt="Sala de juegos techada con fulbito, billar y mesa de ping-pong"
-                width="1456"
-                height="976"
-                loading="lazy"
-              />
-              <figcaption><span>Sala de juegos</span><i>Diversión sin edades</i></figcaption>
+            <figure class="amenity-image" id="amenity-kitchen">
+              <div class="amenity-photo"><img src="assets/images/cocina-parrilla.jpeg" alt="Cocina de campo techada con barra y parrilla de ladrillo" loading="lazy" /></div>
+              <figcaption>Cocina equipada</figcaption>
             </figure>
+            <figure class="amenity-image" id="amenity-grill">
+              <div class="amenity-photo"><img src="assets/images/parrilla-campo.webp" alt="Parrilla de campo al aire libre junto a la zona de reunión" loading="lazy" /></div>
+              <figcaption>Parrilla de campo</figcaption>
+            </figure>
+            <figure class="amenity-image" id="amenity-games">
+              <div class="amenity-photo"><img src="assets/images/sala-juegos.jpeg" alt="Sala de juegos techada con fulbito, billar y mesa de ping-pong" loading="lazy" /></div>
+              <figcaption>Sala de juegos</figcaption>
+            </figure>
+            <figure class="amenity-image" id="amenity-parking">
+              <div class="amenity-photo"><img src="assets/images/estacionamiento.webp" alt="Autos estacionados junto a la zona verde, dentro del fundo" loading="lazy" /></div>
+              <figcaption>Estacionamiento</figcaption>
+            </figure>
+            <button class="amenity-playback" type="button" data-amenity-playback hidden></button>
+            <span class="sr-only" role="status" data-amenity-status></span>
           </div>
         </div>
       </section>
@@ -486,7 +519,7 @@
           </details>
           <details>
             <summary>¿Cómo separo una fecha?<span aria-hidden="true">+</span></summary>
-            <p>Enviá tu fecha, cantidad de personas y modalidad deseada. El equipo te confirmará disponibilidad y condiciones.</p>
+            <p>Elegí una modalidad y una fecha en <a href="#experiencia">Experiencia</a> para probar el flujo de reserva. Por consultas reales, contactá al encargado.</p>
           </details>
           <details>
             <summary>¿Se permiten eventos o mascotas?<span aria-hidden="true">+</span></summary>
@@ -503,9 +536,9 @@
         <div class="cta-content shell">
           <div class="section-kicker light reveal-up">Tu próxima pausa</div>
           <h2 id="cta-title" class="reveal-lines">El campo te está<br /><em>esperando.</em></h2>
-          <p class="reveal-up">Contanos cuándo querés venir y cuántas personas serían.</p>
+          <p class="reveal-up">Si tenés dudas sobre el fundo, hablá con el encargado.</p>
           <button class="button button-light magnetic" type="button" data-whatsapp>
-            Consultar disponibilidad <span aria-hidden="true">↗</span>
+            Contactar por WhatsApp <span aria-hidden="true">↗</span>
           </button>
           <small class="contact-status" data-contact-status>
             Se abrirá WhatsApp con un mensaje de consulta.
@@ -530,7 +563,8 @@
           <span class="footer-label">Visitá</span>
           <a href="#ubicacion">Cómo llegar</a>
           <a href="https://maps.app.goo.gl/DQi2myLkFQ9e4Fv89" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
-          <a href="#reservar">Reservar</a>
+          <a href="#experiencia">Reservar</a>
+          <a href="#reservar">Contacto</a>
         </div>
       </div>
       <div class="shell footer-bottom">
@@ -554,5 +588,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
     <script src="visit-planner.js" defer></script>
+    <script src="amenities.js" defer></script>
   </body>
 </html>

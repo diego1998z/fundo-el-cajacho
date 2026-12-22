@@ -6,7 +6,7 @@
 const SITE_CONFIG = {
   whatsappNumber: "51993931475",
   whatsappMessage:
-    "Hola, quisiera consultar disponibilidad en Fundo El Cajacho. Fecha: ___ / Personas: ___ / Modalidad: por horas, full day o estadía.",
+    "Hola, quisiera hacer una consulta sobre Fundo El Cajacho.",
 };
 
 const doc = document;
