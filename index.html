@@ -154,29 +154,83 @@
             </p>
           </div>
 
-          <div class="experience-grid">
-            <article class="experience-card tilt-card">
-              <span class="card-number">01</span>
-              <div class="card-icon" aria-hidden="true">☼</div>
-              <h3>Por horas</h3>
-              <p>Una pausa al aire libre para reuniones, almuerzos y celebraciones íntimas.</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </article>
-            <article class="experience-card featured tilt-card">
-              <span class="card-number">02</span>
-              <div class="card-icon" aria-hidden="true">◉</div>
-              <h3>Full day</h3>
-              <p>Viví el jardín, la parrilla y los juegos sin mirar el reloj.</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </article>
-            <article class="experience-card tilt-card">
-              <span class="card-number">03</span>
-              <div class="card-icon" aria-hidden="true">☾</div>
-              <h3>Con estadía</h3>
-              <p>Quedate a dormir y despertá con la calma del valle de Mala.</p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </article>
-          </div>
+          <fieldset class="visit-planner" aria-describedby="visit-preferences">
+            <legend>¿Cómo querés venir?</legend>
+            <div class="visit-modes">
+              <div class="visit-mode">
+                <input class="sr-only" type="radio" name="visit-mode" id="visit-mode-hours" value="hours" aria-controls="visit-hours" checked />
+                <label for="visit-mode-hours">
+                  <span class="visit-mode-icon" aria-hidden="true">◷</span>
+                  <span>Por horas</span>
+                </label>
+              </div>
+              <div class="visit-mode">
+                <input class="sr-only" type="radio" name="visit-mode" id="visit-mode-day" value="day" aria-controls="visit-day" />
+                <label for="visit-mode-day">
+                  <span class="visit-mode-icon" aria-hidden="true">☼</span>
+                  <span>Full day</span>
+                </label>
+              </div>
+              <div class="visit-mode">
+                <input class="sr-only" type="radio" name="visit-mode" id="visit-mode-stay" value="stay" aria-controls="visit-stay" />
+                <label for="visit-mode-stay">
+                  <span class="visit-mode-icon" aria-hidden="true">☾</span>
+                  <span>Con estadía</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="visit-details">
+              <section class="visit-panel" id="visit-hours" aria-labelledby="visit-hours-title" data-visit-range>
+                <h3 id="visit-hours-title">Una pausa en el campo</h3>
+                <p>Elegí una fecha y el horario que preferís.</p>
+                <div class="visit-fields visit-fields-hours">
+                  <div class="visit-field">
+                    <label for="visit-hours-date">Fecha de visita</label>
+                    <input id="visit-hours-date" type="date" />
+                  </div>
+                  <div class="visit-field">
+                    <label for="visit-hours-start">Hora de inicio</label>
+                    <input id="visit-hours-start" type="time" data-visit-start />
+                  </div>
+                  <div class="visit-field">
+                    <label for="visit-hours-end">Hora de fin</label>
+                    <input id="visit-hours-end" type="time" aria-describedby="visit-hours-error" data-visit-end />
+                  </div>
+                </div>
+                <p class="visit-error" id="visit-hours-error" role="status"></p>
+              </section>
+
+              <section class="visit-panel" id="visit-day" aria-labelledby="visit-day-title">
+                <h3 id="visit-day-title">Un día entero en el fundo</h3>
+                <p>Elegí un día para disfrutar el jardín, la parrilla y los juegos.</p>
+                <div class="visit-fields visit-fields-day">
+                  <div class="visit-field">
+                    <label for="visit-day-date">Fecha del full day</label>
+                    <input id="visit-day-date" type="date" />
+                  </div>
+                </div>
+              </section>
+
+              <section class="visit-panel" id="visit-stay" aria-labelledby="visit-stay-title" data-visit-range>
+                <h3 id="visit-stay-title">Despertá en el valle de Mala</h3>
+                <p>Elegí qué días te gustaría llegar y salir.</p>
+                <div class="visit-fields">
+                  <div class="visit-field">
+                    <label for="visit-stay-start">Fecha de llegada</label>
+                    <input id="visit-stay-start" type="date" data-visit-start />
+                  </div>
+                  <div class="visit-field">
+                    <label for="visit-stay-end">Fecha de salida</label>
+                    <input id="visit-stay-end" type="date" aria-describedby="visit-stay-error" data-visit-end />
+                  </div>
+                </div>
+                <p class="visit-error" id="visit-stay-error" role="status"></p>
+              </section>
+
+              <p class="visit-note" id="visit-preferences">Estas fechas y horarios son solo tus preferencias. No se envían y no confirman disponibilidad.</p>
+            </div>
+          </fieldset>
         </div>
       </section>
 
@@ -289,11 +343,11 @@
                 Un vistazo.<br /><em>Muchas ganas de venir.</em>
               </h2>
             </div>
-            <p class="section-note reveal-up">Hacé clic en cada imagen para verla completa.</p>
+            <p class="section-note reveal-up" id="gallery-help">Deslizá o arrastrá las fotos hacia los lados. Tocá una para verla completa.</p>
           </div>
 
-          <div class="gallery-grid">
-            <button class="gallery-item gallery-wide" type="button" data-lightbox="assets/images/fundo-aereo-principal.jpeg" aria-label="Ampliar vista aérea del fundo">
+          <div class="gallery-grid" id="gallery-track" role="group" tabindex="0" aria-label="Carrusel de fotos" aria-describedby="gallery-help">
+            <button class="gallery-item" type="button" data-lightbox="assets/images/fundo-aereo-principal.jpeg" aria-label="Ampliar vista aérea del fundo">
               <img src="assets/images/fundo-aereo-principal.jpeg" alt="Vista aérea panorámica de Fundo El Cajacho y el valle" loading="lazy" />
               <span>Vista general <i>↗</i></span>
             </button>
@@ -301,7 +355,7 @@
               <img src="assets/images/cocina-parrilla.jpeg" alt="Cocina con barra y parrilla" loading="lazy" />
               <span>Parrilla <i>↗</i></span>
             </button>
-            <button class="gallery-item gallery-tall" type="button" data-lightbox="assets/images/fundo-aereo-jardin.jpeg" aria-label="Ampliar vista del jardín">
+            <button class="gallery-item" type="button" data-lightbox="assets/images/fundo-aereo-jardin.jpeg" aria-label="Ampliar vista del jardín">
               <img src="assets/images/fundo-aereo-jardin.jpeg" alt="Amplio jardín verde dentro del predio" loading="lazy" />
               <span>Área verde <i>↗</i></span>
             </button>
@@ -309,6 +363,10 @@
               <img src="assets/images/sala-juegos.jpeg" alt="Sala de juegos con vista al paisaje" loading="lazy" />
               <span>Juegos <i>↗</i></span>
             </button>
+          </div>
+          <div class="gallery-controls" data-gallery-controls hidden>
+            <span class="gallery-progress" data-gallery-progress aria-hidden="true"></span>
+            <button class="gallery-playback" type="button" data-gallery-playback aria-label="Pausar carrusel" aria-controls="gallery-track" hidden><span aria-hidden="true">Ⅱ</span></button>
           </div>
         </div>
       </section>
@@ -346,29 +404,24 @@
 
       <section class="host section-pad" aria-labelledby="host-title">
         <div class="shell host-grid">
-          <figure class="host-image image-reveal">
+          <h2 class="section-kicker reveal-up" id="host-title">07 · Atención cercana</h2>
+          <figure class="host-image">
             <img
               src="assets/images/anfitrion.jpeg"
               alt="Anfitrión de Fundo El Cajacho en el área verde del predio"
-              width="1456"
-              height="976"
+              width="1536"
+              height="1024"
               loading="lazy"
             />
+            <figcaption class="host-caption reveal-up">
+              <blockquote>“Queremos que cada grupo sienta el fundo como su casa de campo.”</blockquote>
+              <p class="host-credit"><strong>Dobert Sanchez Chavarry</strong><span>Fundador</span></p>
+            </figcaption>
           </figure>
-          <div class="host-copy">
-            <div class="section-kicker reveal-up">07 · Atención cercana</div>
-            <blockquote class="reveal-lines">
-              “Queremos que cada grupo sienta el fundo como su casa de campo.”
-            </blockquote>
-            <p class="reveal-up">
-              Una experiencia cuidada de manera personal, desde la primera consulta hasta el
-              último momento de la visita.
-            </p>
-            <div class="signature reveal-up">
-              <span></span>
-              <div><strong>Tu anfitrión</strong><small>Fundo El Cajacho</small></div>
-            </div>
-          </div>
+          <p class="host-note reveal-up">
+            Una experiencia cuidada de manera personal, desde la primera consulta hasta el
+            último momento de la visita.
+          </p>
         </div>
       </section>
 
@@ -399,10 +452,15 @@
               </a>
             </div>
 
-            <button class="map-visual image-reveal" type="button" data-lightbox="assets/images/croquis-ruta.png" aria-label="Ampliar croquis de acceso al fundo">
-              <img src="assets/images/croquis-ruta.png" alt="Croquis satelital con la ruta desde San José del Monte hasta Fundo El Cajacho" loading="lazy" />
-              <span class="map-pin" aria-hidden="true"><i></i></span>
-              <span class="map-caption">Tocá para ampliar el croquis <i>↗</i></span>
+            <button class="map-visual" type="button" data-lightbox="assets/images/croquis-ruta.png" aria-label="Ampliar croquis de acceso al fundo">
+              <span class="map-frame">
+                <img src="assets/images/croquis-ruta.png" alt="Croquis satelital con la ruta desde San José del Monte hasta Fundo El Cajacho" width="1512" height="1040" loading="lazy" />
+                <svg class="map-route" viewBox="0 0 1512 1040" aria-hidden="true" focusable="false">
+                  <path class="map-route-trace" pathLength="1" d="M1145 916 L566 842 L713 158 L477 151 L445 226" />
+                  <circle class="map-destination" cx="414" cy="286" r="24" />
+                </svg>
+              </span>
+              <span class="map-caption">Tocá para ampliar el croquis <i aria-hidden="true">↗</i></span>
             </button>
           </div>
         </div>
@@ -450,7 +508,7 @@
             Consultar disponibilidad <span aria-hidden="true">↗</span>
           </button>
           <small class="contact-status" data-contact-status>
-            Canal de WhatsApp pendiente de configurar.
+            Se abrirá WhatsApp con un mensaje de consulta.
           </small>
         </div>
       </section>
@@ -495,5 +553,6 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="visit-planner.js" defer></script>
   </body>
 </html>
